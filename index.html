@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>教育科技展｜精簡學習單（大一）</title>
+<meta name="description" content="教育科技展精簡學習單：線上填寫、下載 Word、或直接列印交件。" />
+<style>
+  :root {
+    --fg: #111;
+    --muted: #555;
+    --border: #d9d9d9;
+    --bg: #fff;
+    --accent: #0f62fe;
+    --placeholder: #9aa0a6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color: var(--fg); background: var(--bg); line-height: 1.6; }
+  header { padding: 24px 16px 8px; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { font-size: 13px; color: var(--muted); }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; }
+  h2 { font-size: 16px; margin: 22px 0 10px; }
+  .grid { display: grid; grid-template-columns: 150px 1fr 150px 1fr; gap: 10px 14px; }
+  label { font-weight: 700; font-size: 12px; }
+  input[type="text"], input[type="date"], textarea, select { width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; }
+  input::placeholder, textarea::placeholder { color: var(--placeholder); }
+  textarea { min-height: 110px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; font-size: 13px; vertical-align: top; }
+  th { background: #fafafa; text-align: left; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: -4px; }
+  .toolbar { position: sticky; top: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(6px); padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; z-index: 5; }
+  button { border: 1px solid var(--border); background: #fff; padding: 8px 12px; font-size: 13px; border-radius: 8px; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .section { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+  .checkboxes label { margin-right: 10px; display: inline-flex; align-items: center; gap: 6px; }
+  .footer-note { font-size: 12px; color: var(--muted); margin-top: 14px; }
+  .sr { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .two-col { display: grid; grid-template-columns: 1fr; gap: 10px 14px; }
+  /* Placeholder for contenteditable cells */
+  [contenteditable="true"]:empty:before {
+    content: attr(data-placeholder);
+    color: var(--placeholder);
+  }
+  /* Print styles */
+  @media print {
+    .toolbar, .no-print { display: none !important; }
+    body { background: #fff; }
+    header { padding-bottom: 0; }
+    main { padding-top: 0; }
+    input, textarea { border: 1px solid #bbb; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <button onclick="window.print()">列印</button>
+    <button class="primary" onclick="downloadDoc()">下載 Word（.doc）</button>
+  </div>
+
+  <header>
+    <h1>教育科技展｜精簡學習單（大一）</h1>
+    <div class="subtitle">任務：思考現行教育現場的痛點，並從教育科技展中找到可能的解決方案。</div>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>基本資料</h2>
+      <div class="grid">
+        <label for="dept">系級</label><input id="dept" type="text" placeholder="例：教育科技系一年級 A 班" />
+        <label for="sid">學號</label><input id="sid" type="text" placeholder="例：D123456789" />
+        <label for="name">姓名</label><input id="name" type="text" placeholder="例：王小明" />
+        <label for="date">觀展日期</label><input id="date" type="date" title="例：2025-11-10" />
+        <label for="buddy">我跟誰去看展覽（必須是班上同學）</label><input id="buddy" type="text" placeholder="例：與張小華、林佩珊一起" />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>A｜展前規劃（10–15 分鐘）</h2>
+      <div>A1. 先圈選你最想聚焦的「教育痛點」（可複選／自填）：</div>
+      <div class="hint">勾選或自行輸入關鍵字（例：差異化、形成性評量、家校溝通）</div>
+      <div class="checkboxes">
+        <label><input type="checkbox" class="pains" value="學習動機低" /> 學習動機低</label>
+        <label><input type="checkbox" class="pains" value="學習差異大" /> 學習差異大</label>
+        <label><input type="checkbox" class="pains" value="評量只看成績" /> 評量只看成績</label>
+        <label><input type="checkbox" class="pains" value="教師備課負擔重" /> 教師備課負擔重</label>
+        <label><input type="checkbox" class="pains" value="家校溝通斷裂" /> 家校溝通斷裂</label>
+        <label><input type="checkbox" class="pains" value="數位落差" /> 數位落差</label>
+        <label><input type="checkbox" class="pains" value="安全與倫理" /> 安全與倫理</label>
+        <input id="pain_other" type="text" placeholder="其他（例：學習歷程資料品質）" />
+      </div>
+
+      <div style="margin-top:10px;">A2. 你假設的痛點情境（請列 2 筆，最好是真實經驗）：</div>
+      <div class="two-col">
+        <table id="tA2">
+          <thead>
+            <tr><th>痛點情境（Where/Who）</th><th>想改善的樣子（What）</th><th>到展場要找的關鍵詞（How/Where）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td contenteditable="true" data-placeholder="例：高中一年級英文課，後段學生常分心"></td>
+              <td contenteditable="true" data-placeholder="例：讓學生能用口說練習，提升參與度"></td>
+              <td contenteditable="true" data-placeholder="例：AI 口說評分、差異化作業、即時回饋"></td>
+            </tr>
+            <tr>
+              <td contenteditable="true" data-placeholder="例：大學機械系工坊實作課，安全風險高"></td>
+              <td contenteditable="true" data-placeholder="例：用模擬/VR 減少危險，保留實作手感"></td>
+              <td contenteditable="true" data-placeholder="例：VR 模擬、數位分組、歷程記錄"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:10px;">A3. 路線規劃（至少 4 站，含 1 場講座）：</div>
+      <table id="tA3">
+        <thead>
+          <tr><th style="width:48px">#</th><th style="width:150px">時間</th><th>展區／講座</th><th>我想確認的重點</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td contenteditable="true" data-placeholder="例：10:30–10:50"></td>
+            <td contenteditable="true" data-placeholder="例：AI 進行式｜自動出題平台"></td>
+            <td contenteditable="true" data-placeholder="例：是否支援離線？是否有中文語音？"></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td contenteditable="true" data-placeholder="例：11:00–11:20"></td>
+            <td contenteditable="true" data-placeholder="例：技職教育館｜VR 焊接模擬"></td>
+            <td contenteditable="true" data-placeholder="例：評量指標如何設計？可匯出學習紀錄嗎？"></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td contenteditable="true" data-placeholder="例：13:30–13:50"></td>
+            <td contenteditable="true" data-placeholder="例：教育聯合展區｜生成式 AI 作文助教"></td>
+            <td contenteditable="true" data-placeholder="例：是否可設定年級/語感？如何避免抄襲？"></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td contenteditable="true" data-placeholder="例：14:00–14:40（講座）"></td>
+            <td contenteditable="true" data-placeholder="例：主題講座｜生成式 AI 與素養導向評量"></td>
+            <td contenteditable="true" data-placeholder="例：案例與限制是什麼？校園端落地條件？"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>B｜展後心得</h2>
+      <div>B1. 痛點（你原先預計的痛點或是在展場看到的新痛點）：</div>
+      <textarea id="b1" placeholder="例：大學通識課小組報告協作效率低，部分同學參與不足；老師擔心使用 AI 造成抄襲。"></textarea>
+
+      <div style="margin-top:10px;">B2. 解決方案心得（你看到的方案、為何可行／侷限）：</div>
+      <textarea id="b2" placeholder="例：生成式 AI 作文助教提供分段引導與範例比對（可行：減輕教師批改；侷限：資料隱私、過度依賴）。"></textarea>
+
+      <div style="margin-top:10px;">B3. 參展路線對照心得（依照 A3 的 4 站）</div>
+      <table id="tB3">
+        <thead><tr><th>我看到的（展區／講座）</th><th>啟發</th></tr></thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true" data-placeholder="例：AI 進行式｜自動出題平台"></td>
+            <td contenteditable="true" data-placeholder="例：可依學生程度分層出題，有助差異化教學。"></td>
+          </tr>
+          <tr>
+            <td contenteditable="true" data-placeholder="例：技職教育館｜VR 焊接模擬"></td>
+            <td contenteditable="true" data-placeholder="例：先在模擬中熟悉手勢，能降低實作風險。"></td>
+          </tr>
+          <tr>
+            <td contenteditable="true" data-placeholder="例：教育聯合展區｜AI 作文助教"></td>
+            <td contenteditable="true" data-placeholder="例：可做同儕互評流程，強化反思而非代寫。"></td>
+          </tr>
+          <tr>
+            <td contenteditable="true" data-placeholder="例：主題講座｜生成式 AI 與素養導向評量"></td>
+            <td contenteditable="true" data-placeholder="例：評量要看歷程與解題策略，不只看分數。"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>其他想跟老師分享的</h2>
+      <textarea id="other" placeholder="任何想跟老師分享的~"></textarea>
+      <div class="footer-note">小提示：把痛點說清楚，再找對應解法；善用展場的數據、金句、流程圖作為佐證。</div>
+    </section>
+  </main>
+
+<script>
+/* Convert editable tables to basic HTML for Word export */
+function tableToHTML(table){
+  let html = "<table border='1' style='border-collapse:collapse;width:100%'>";
+  for (let r=0; r<table.rows.length; r++){
+    html += "<tr>";
+    for (let c=0; c<table.rows[r].cells.length; c++){
+      const tag = (r===0) ? "th" : "td";
+      const text = table.rows[r].cells[c].innerText.replace(/\\n/g,"<br>");
+      html += "<"+tag+" style='padding:6px;border:1px solid #999;font-size:12px;vertical-align:top;text-align:left'>" + text + "</"+tag+">";
+    }
+    html += "</tr>";
+  }
+  html += "</table>";
+  return html;
+}
+
+function downloadDoc(){
+  const pains = Array.from(document.querySelectorAll(".pains:checked")).map(x=>x.value);
+  const painOther = document.getElementById("pain_other").value.trim();
+  if (painOther) pains.push(painOther);
+
+  const A2 = tableToHTML(document.getElementById("tA2"));
+  const A3 = tableToHTML(document.getElementById("tA3"));
+  const B3 = tableToHTML(document.getElementById("tB3"));
+
+  const title = "教育科技展｜精簡學習單（大一）";
+  const style = `
+    <style>
+      body { font-family: "Microsoft JhengHei","Noto Sans TC",sans-serif; }
+      h1 { text-align:center; font-size:20px; margin:0 0 6px; }
+      h2 { font-size:16px; margin:14px 0 6px; }
+      .lbl { font-weight:700; }
+      .block { margin:6px 0; font-size:12px; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border:1px solid #999; padding:6px; vertical-align:top; font-size:12px; }
+      th { background:#f2f2f2; text-align:left; }
+    </style>`;
+
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">${style}</head><body>
+    <h1>${title}</h1>
+    <div class="block" style="text-align:center">任務：思考現行教育現場的痛點，並從教育科技展中找到可能的解決方案。</div>
+
+    <h2>基本資料</h2>
+    <div class="block"><span class="lbl">系級：</span>${escapeHTML(document.getElementById("dept").value)}</div>
+    <div class="block"><span class="lbl">學號：</span>${escapeHTML(document.getElementById("sid").value)}</div>
+    <div class="block"><span class="lbl">姓名：</span>${escapeHTML(document.getElementById("name").value)}</div>
+    <div class="block"><span class="lbl">觀展日期：</span>${escapeHTML(document.getElementById("date").value)}</div>
+    <div class="block"><span class="lbl">我跟誰去看展覽（必須是班上同學）：</span>${escapeHTML(document.getElementById("buddy").value)}</div>
+
+    <h2>A｜展前規劃（10–15 分鐘）</h2>
+    <div class="block"><span class="lbl">A1. 教育痛點：</span>${escapeHTML(pains.join("、") || "(未填)")}</div>
+    <div class="block"><span class="lbl">A2. 你假設的痛點情境：</span></div>
+    ${A2}
+    <div class="block"><span class="lbl">A3. 路線規劃（至少 4 站，含 1 場講座）：</span></div>
+    ${A3}
+
+    <h2>B｜展後心得</h2>
+    <div class="block"><span class="lbl">B1. 痛點（你原先預計的痛點或是在展場看到的新痛點）：</span><br>${escapeHTML(document.getElementById("b1").value).replace(/\\n/g,"<br>")}</div>
+    <div class="block"><span class="lbl">B2. 解決方案心得（你看到的方案、為何可行／侷限）：</span><br>${escapeHTML(document.getElementById("b2").value).replace(/\\n/g,"<br>")}</div>
+    <div class="block"><span class="lbl">B3. 參展路線對照心得（依照 A3 的 4 站）：</span></div>
+    ${B3}
+
+    <h2>其他想跟老師分享的</h2>
+    <div class="block">${escapeHTML(document.getElementById("other").value).replace(/\\n/g,"<br>")}</div>
+  </body></html>`;
+
+  const blob = new Blob(['\\ufeff', html], {type: 'application/msword'});
+  const url = URL.createObjectURL(blob);
+
+  const filename = (document.getElementById("dept").value || "未填系級") + "_" +
+                   (document.getElementById("name").value || "未填姓名") + "_教育科技展學習單.doc";
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 1000);
+}
+
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g, function(m){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m];
+  });
+}
+</script>
+</body>
+</html>
